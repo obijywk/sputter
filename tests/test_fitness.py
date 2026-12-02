@@ -47,6 +47,10 @@ class WordStatisticsTestCase(unittest.TestCase):
         """Test that the trie is built correctly."""
         trie = self.ws.trie()
         assert trie == self.ws.trie()
-        assert trie.subtrie("THIS").value == self.ws.word_log_prob("THIS")
-        assert trie.subtrie("RARE").value == self.ws.word_log_prob("RARE")
+        this_node = trie.subtrie("THIS")
+        assert this_node is not None
+        assert this_node.value == self.ws.word_log_prob("THIS")
+        rare_node = trie.subtrie("RARE")
+        assert rare_node is not None
+        assert rare_node.value == self.ws.word_log_prob("RARE")
         assert trie.subtrie("ZXQ") is None
